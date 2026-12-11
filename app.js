@@ -148,13 +148,12 @@
   }
 
   function cardHTML(w, i) {
-      var tags = (w.tags || []).map(function (tg) { return '<span class="tag">' + esc(catLabel(tg)) + "</span>"; }).join("");
       return '<button class="card' + (w.wide ? " wide" : "") + ' reveal" data-i="' + i + '" aria-label="' + esc(t(w.title)) + '">' +
         '<img src="' + media(w.id, "poster") + '" alt="" loading="lazy" decoding="async">' +
         '<span class="corner tl"></span><span class="corner br"></span>' +
         (w.client ? '<span class="client-chip">' + esc(w.client) + "</span>" : "") +
         '<span class="play">' + PLAY_SVG + "</span>" +
-        '<span class="card-info"><h3>' + esc(t(w.title)) + "</h3>" + (w.wide ? "<p>" + esc(t(w.desc)) + "</p>" : "") + '<span class="tags">' + tags + "</span></span>" +
+        '<span class="card-info"><h3>' + esc(t(w.title)) + "</h3></span>" +
         "</button>";
   }
 
@@ -311,7 +310,7 @@
     $("#lbTitle").textContent = t(w.title);
     $("#lbDesc").textContent = t(w.desc);
     $("#lbClient").textContent = w.client ? ui("lb.client") + " · " + w.client : "";
-    $("#lbTags").innerHTML = '<span class="tags">' + (w.tags || []).map(function (tg) { return '<span class="tag">' + esc(catLabel(tg)) + "</span>"; }).join("") + "</span>";
+    $("#lbTags").innerHTML = "";
     if (!lb.classList.contains("open")) {
       lastFocus = document.activeElement;
       lb.classList.add("open"); lb.setAttribute("aria-hidden", "false");
