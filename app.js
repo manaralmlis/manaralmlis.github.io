@@ -147,11 +147,14 @@
     set("--sp", (th.spacing || 100) / 100);
     set("--per", th.reelsPerRow || 4);
     set("--per-m", th.reelsPerRowMobile || 1.7);
+    set("--gd", th.gridPerRow || 6);
+    set("--gm", th.gridPerRowMobile || 3);
     var b = document.body;
     b.setAttribute("data-play", th.playIcon || "top-end");
     b.classList.toggle("no-client", th.showClient === false);
     b.classList.toggle("no-grain", th.grain === false);
     b.classList.toggle("no-timeline", th.timeline === false);
+    b.classList.toggle("layout-grid", th.layout !== "carousel");
     var meta = $('meta[name="theme-color"]'); if (meta) meta.content = th.bg || "#0b0b0c";
   }
   function applySections() {

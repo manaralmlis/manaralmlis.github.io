@@ -24,7 +24,7 @@
   var DEFAULT_THEME = {
     fontHeading: "Alexandria", fontBody: "Alexandria", headingWeight: 700, accent: "#ff7a1a", bg: "#0b0b0c", surface: "#16161a",
     text: "#f4f1ea", muted: "#9a978f", baseSize: 100, headingScale: 100, mobileScale: 100, cardTitleScale: 100, radius: 18,
-    buttonRadius: 999, spacing: 100, reelsPerRow: 4, reelsPerRowMobile: 1.7, playIcon: "top-end", showClient: true, grain: true, timeline: true
+    buttonRadius: 999, spacing: 100, reelsPerRow: 4, reelsPerRowMobile: 1.7, playIcon: "top-end", showClient: true, grain: true, timeline: true, layout: "grid", gridPerRow: 6, gridPerRowMobile: 3
   };
   var PRESETS = [
     { name: "أحمر الـCV", accent: "#e3182d", bg: "#0d0a0b", surface: "#171113", text: "#f6f2f1", muted: "#a39a9b" },
@@ -253,6 +253,13 @@
         tool("del", "حذف الفيديو", function () { deleteWork(w); }, "del")
       ]));
       card.classList.toggle("ed-new", !!pending[clean(w.video)]);
+      var oldNum = card.querySelector(".ed-num"); if (oldNum) oldNum.parentNode.removeChild(oldNum);
+      card.appendChild(h("button", { type: "button", class: "ed-num ed-ui", title: "اكبس لتغيّر رقم مكانه", text: String(pos + 1), onclick: function (ev) {
+        ev.preventDefault(); ev.stopPropagation();
+        var n = parseInt(prompt("حط رقم المكان الجديد لهالفيديو (من 1 لـ " + list.length + "):", String(pos + 1)), 10);
+        if (!n || n < 1 || n > list.length || n === pos + 1) return;
+        moveTo(w, list[n - 1], n - 1 > pos);
+      } }));
     });
     var grid = $("#grid");
     if (grid && !$(".ed-add", grid)) {
@@ -271,6 +278,78 @@
     toast(at > -1 ? "انشال من الواجهة" : "انحط بالواجهة (أول الصفحة)");
     changed("now");
   }
+  // put w right before (or after) target, both of the same kind
+  function moveTo(w, target, after) {
+    if (!target || target === w) return;
+    data.works.splice(data.works.indexOf(w), 1);
+    var at = data.works.indexOf(target) + (after ? 1 : 0);
+    data.works.splice(at, 0, w);
+    changed("now");
+  }
+
+  /* drag to reorder: mouse = press and drag; touch = hold a moment, then drag */
+  var drag = null, suppressClick = false;
+  function cardAt(x, y, kindWide) {
+    var el = document.elementFromPoint(x, y); el = el && el.closest(".card[data-i]");
+    if (!el) return null; var w = data.works[+el.getAttribute("data-i")];
+    return w && !!w.wide === kindWide ? el : null;
+  }
+  function clearMarks() { $$(".ed-drop-a,.ed-drop-b").forEach(function (c) { c.classList.remove("ed-drop-a", "ed-drop-b"); }); }
+  function startDrag() {
+    var c = drag.card, r = c.getBoundingClientRect();
+    drag.on = true; c.classList.add("ed-dragging"); document.body.classList.add("ed-sorting");
+    drag.ghost = c.cloneNode(true); drag.ghost.classList.add("ed-ghost"); drag.ghost.removeAttribute("data-i");
+    Object.assign(drag.ghost.style, { width: r.width + "px", height: r.height + "px" });
+    drag.dx = drag.x - r.left; drag.dy = drag.y - r.top; document.body.appendChild(drag.ghost); moveGhost(drag.x, drag.y);
+    if (navigator.vibrate) try { navigator.vibrate(15); } catch (err) {}
+  }
+  function moveGhost(x, y) { drag.ghost.style.transform = "translate(" + (x - drag.dx) + "px," + (y - drag.dy) + "px) rotate(-2deg) scale(1.04)"; }
+  function onMove(x, y) {
+    moveGhost(x, y); clearMarks(); drag.target = null;
+    var t = cardAt(x, y, drag.wide); if (!t || t === drag.card) return;
+    var r = t.getBoundingClientRect(), rtl = document.documentElement.dir === "rtl";
+    var firstHalf = drag.wide ? y < r.top + r.height / 2 : (rtl ? x > r.left + r.width / 2 : x < r.left + r.width / 2);
+    drag.target = t; drag.after = !firstHalf; t.classList.add(firstHalf ? "ed-drop-b" : "ed-drop-a");
+    if (y < 130) window.scrollBy(0, -14); else if (y > innerHeight - 70) window.scrollBy(0, 14);
+  }
+  function endDrag(commit) {
+    if (!drag) return;
+    clearTimeout(drag.hold);
+    if (drag.on) {
+      drag.card.classList.remove("ed-dragging"); document.body.classList.remove("ed-sorting");
+      if (drag.ghost.parentNode) drag.ghost.parentNode.removeChild(drag.ghost);
+      clearMarks();
+      suppressClick = true; setTimeout(function () { suppressClick = false; }, 250);
+      if (commit && drag.target) { var w = data.works[+drag.card.getAttribute("data-i")], t = data.works[+drag.target.getAttribute("data-i")]; moveTo(w, t, drag.after); toast("انتقل الفيديو ✓"); }
+    }
+    drag = null;
+  }
+  document.addEventListener("pointerdown", function (ev) {
+    if (document.body.classList.contains("ed-clean") || ev.button > 0 || !data) return;
+    var c = ev.target.closest && ev.target.closest(".card[data-i]");
+    if (!c || ev.target.closest("[contenteditable=true]")) return;   // tool buttons still work: a real drag swallows their click
+    var w = data.works[+c.getAttribute("data-i")]; if (!w) return;
+    drag = { card: c, wide: !!w.wide, x: ev.clientX, y: ev.clientY, touch: ev.pointerType !== "mouse", on: false };
+    if (drag.touch) drag.hold = setTimeout(function () { if (drag) startDrag(); }, 380);
+  });
+  document.addEventListener("pointermove", function (ev) {
+    if (!drag) return;
+    if (!drag.on) {
+      var moved = Math.abs(ev.clientX - drag.x) + Math.abs(ev.clientY - drag.y);
+      if (drag.touch) { if (moved > 10) endDrag(false); return; }   // finger moved early = normal scrolling
+      if (moved < 7) return;
+      startDrag();
+    }
+    ev.preventDefault(); onMove(ev.clientX, ev.clientY);
+  });
+  document.addEventListener("touchmove", function (ev) { if (drag && drag.on) { ev.preventDefault(); var t = ev.touches[0]; onMove(t.clientX, t.clientY); } }, { passive: false });
+  document.addEventListener("pointerup", function () { endDrag(true); });
+  document.addEventListener("pointercancel", function () { if (drag && !drag.on) endDrag(false); });
+  document.addEventListener("touchend", function () { if (drag && drag.on) endDrag(true); });
+  document.addEventListener("click", function (ev) { if (suppressClick) { ev.preventDefault(); ev.stopPropagation(); } }, true);
+  document.addEventListener("dragstart", function (ev) { if (ev.target.closest && ev.target.closest(".card")) ev.preventDefault(); });
+  document.addEventListener("contextmenu", function (ev) { if (drag && ev.target.closest && ev.target.closest(".card")) ev.preventDefault(); });
+
   function moveWork(w, d) {
     var list = sameKind(w), other = list[list.indexOf(w) + d]; if (!other) return;
     var a = data.works.indexOf(w), b = data.works.indexOf(other);
@@ -481,7 +560,7 @@
     var s = h("select");
     Object.keys(options).forEach(function (k) { s.appendChild(h("option", { value: k, text: options[k] })); });
     s.value = String(getPath(data, path) == null ? "" : getPath(data, path));
-    s.addEventListener("change", function () { setPath(data, path, /^\d+$/.test(s.value) ? +s.value : s.value); changed(true); });
+    s.addEventListener("change", function () { setPath(data, path, /^\d+$/.test(s.value) ? +s.value : s.value); changed(true); if (path === "theme.layout") redrawDrawer(); });
     return fld(label, s);
   }
   function listEditor(path, o) {
@@ -547,8 +626,9 @@
       group("الأشكال", "الصناديق والأزرار", [range("استدارة زوايا الصناديق والفيديوهات", "theme.radius", 0, 40, 1, "px", 18), h("label", { class: "ed-toggle" }, [h("span", { text: "أزرار دائرية بالكامل" }), pill, h("span", { class: "ed-sw" })]), btnRange]),
       group("بطاقات الفيديو", null, [
         h("div", { class: "ed-fld" }, [h("span", { text: "مكان أيقونة التشغيل ▶ — اضغط النقطة اللي بدك ياها" }), h("div", { class: "ed-pos" }, [phone, h("label", { class: "ed-toggle", style: { flex: 1 } }, [h("span", { text: "إخفاء الأيقونة" }), hideIcon, h("span", { class: "ed-sw" })])])]),
-        range("عدد الفيديوهات بالصف — كمبيوتر", "theme.reelsPerRow", 2, 6, 1, "", 4),
-        range("عدد الفيديوهات بالصف — موبايل", "theme.reelsPerRowMobile", 1, 3, 0.1, "", 1.7),
+        select("طريقة عرض الفيديوهات الطولية", "theme.layout", { grid: "شبكة (صفوف تحت بعض)", carousel: "كاروسيل (أسهم يمين ويسار)" }),
+        th.layout === "carousel" ? range("عدد الفيديوهات الظاهرة — كمبيوتر", "theme.reelsPerRow", 2, 6, 1, "", 4) : range("عدد الفيديوهات بالصف — كمبيوتر", "theme.gridPerRow", 3, 10, 1, "", 6),
+        th.layout === "carousel" ? range("عدد الفيديوهات الظاهرة — موبايل", "theme.reelsPerRowMobile", 1, 3, 0.1, "", 1.7) : range("عدد الفيديوهات بالصف — موبايل", "theme.gridPerRowMobile", 2, 4, 1, "", 3),
         toggle("إظهار اسم العميل على الفيديو", "theme.showClient", true)
       ]),
       group("لمسات", null, [toggle("حبيبات الفيلم فوق الصفحة", "theme.grain", true), toggle("شريط التايملاين تحت الواجهة", "theme.timeline", true),

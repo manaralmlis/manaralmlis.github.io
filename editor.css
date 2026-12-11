@@ -215,3 +215,29 @@ body.ed-split .nav { left: var(--pw); }
 body.ed-split .ed-toast { left: calc(50% + var(--pw) / 2); }
 .ed-phonepane[hidden] { display: none !important; }
 @media (max-width: 1099px) { .ed-phonepane { display: none !important; } body.ed-split { margin-left: 0; } body.ed-split .nav { left: 0; } .ed-btn.ed-phbtn { display: none; } }
+
+/* reorder: position number, drag ghost, drop markers */
+.ed-num { position: absolute; z-index: 7; bottom: 8px; inset-inline-end: 8px; min-width: 26px; height: 26px; padding: 0 7px; border-radius: 999px; border: 0; cursor: pointer;
+  background: var(--ed-acc); color: #160b02; font: 700 12px "Alexandria", sans-serif; box-shadow: 0 4px 12px rgba(0,0,0,.5); }
+.ed-num:hover { transform: scale(1.1); }
+body.ed-clean .ed-num { display: none; }
+body.editing:not(.ed-clean) .card[data-i] { cursor: grab; touch-action: pan-y; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+body.editing:not(.ed-clean) .card[data-i] .card-info { padding-inline-end: 30px; }
+.card.ed-dragging { opacity: .25; outline: 2px dashed var(--ed-acc); outline-offset: -2px; }
+.ed-ghost { position: fixed !important; top: 0; left: 0; z-index: 600; pointer-events: none; opacity: .92; box-shadow: 0 24px 60px rgba(0,0,0,.65); border-radius: var(--radius); transition: none !important; margin: 0 !important; }
+.ed-ghost .ed-tools, .ed-ghost .ed-num { display: none; }
+body.ed-sorting, body.ed-sorting * { cursor: grabbing !important; }
+body.ed-sorting .ed-tools { opacity: 0 !important; }
+.card.ed-drop-b, .card.ed-drop-a { position: relative; }
+.card.ed-drop-b::after, .card.ed-drop-a::after { content: ""; position: absolute; z-index: 9; top: 4%; bottom: 4%; width: 5px; border-radius: 4px; background: var(--ed-acc); box-shadow: 0 0 14px var(--ed-acc); }
+.card.ed-drop-b::after { inset-inline-start: 3px; }
+.card.ed-drop-a::after { inset-inline-end: 3px; }
+.card.wide.ed-drop-b::after, .card.wide.ed-drop-a::after { top: auto; bottom: auto; left: 4%; right: 4%; width: auto; height: 5px; }
+.card.wide.ed-drop-b::after { top: 3px; } .card.wide.ed-drop-a::after { bottom: 3px; }
+/* tools on small grid cards */
+body.layout-grid .car-track .ed-tools { gap: 4px; width: 94%; }
+body.layout-grid .car-track .ed-tool { width: 30px; height: 30px; }
+body.layout-grid .car-track .ed-tool svg { width: 14px; height: 14px; }
+body.layout-grid .car-track .ed-tool[title^="تقديم"], body.layout-grid .car-track .ed-tool[title^="تأخير"] { display: none; }
+body.layout-grid .ed-add { aspect-ratio: 9/16; font-size: 13px; padding: 8px; }
+body.layout-grid .ed-add .plus { width: 44px; height: 44px; font-size: 28px; }

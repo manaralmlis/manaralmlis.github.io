@@ -488,7 +488,10 @@
     "showClient": true,
     "grain": true,
     "timeline": true,
-    "clipStyle": "mono"
+    "clipStyle": "mono",
+    "layout": "grid",
+    "gridPerRow": 6,
+    "gridPerRowMobile": 3
   },
   "sections": [
     {
