@@ -27,6 +27,7 @@
     buttonRadius: 999, spacing: 100, reelsPerRow: 4, reelsPerRowMobile: 1.7, playIcon: "top-end", showClient: true, grain: true, timeline: true
   };
   var PRESETS = [
+    { name: "أحمر الـCV", accent: "#e3182d", bg: "#0d0a0b", surface: "#171113", text: "#f6f2f1", muted: "#a39a9b" },
     { name: "برتقالي ليلي", accent: "#ff7a1a", bg: "#0b0b0c", surface: "#16161a", text: "#f4f1ea", muted: "#9a978f" },
     { name: "ذهبي", accent: "#e6b450", bg: "#0c0b09", surface: "#17150f", text: "#f5efe2", muted: "#a39a86" },
     { name: "أحمر سينمائي", accent: "#ff3b3b", bg: "#0b0909", surface: "#171212", text: "#f6eeee", muted: "#a39191" },
@@ -425,6 +426,11 @@
     ])]);
   }
   function toggle(label, path, def) {
+    if (/_mono$/.test(path)) {
+      var real = path.replace(/_mono$/, ""), cb0 = h("input", { type: "checkbox", checked: getPath(data, real) === "mono" || null });
+      cb0.addEventListener("change", function () { setPath(data, real, cb0.checked ? "mono" : "multi"); changed(true); });
+      return h("label", { class: "ed-toggle" }, [h("span", { text: label }), cb0, h("span", { class: "ed-sw" })]);
+    }
     var cur = getPath(data, path); if (cur == null) cur = def;
     var cb = h("input", { type: "checkbox", checked: cur !== false || null });
     cb.addEventListener("change", function () { setPath(data, path, cb.checked); changed(true); });
@@ -517,6 +523,7 @@
         toggle("إظهار اسم العميل على الفيديو", "theme.showClient", true)
       ]),
       group("لمسات", null, [toggle("حبيبات الفيلم فوق الصفحة", "theme.grain", true), toggle("شريط التايملاين تحت الواجهة", "theme.timeline", true),
+        toggle("التايملاين بألوان الموقع (بدل الألوان المتعددة)", "theme.clipStyle_mono", false),
         h("button", { type: "button", class: "ed-danger", text: "رجّع كل التصميم للأصل", onclick: function () { if (confirm("ترجيع كل إعدادات التصميم للأصل؟")) { data.theme = clone(DEFAULT_THEME); changed(true); redrawDrawer(); } } })])
     ];
   }

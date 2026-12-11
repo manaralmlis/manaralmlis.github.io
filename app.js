@@ -117,6 +117,7 @@
     var set = function (k, v) { r.setProperty(k, v); };
     set("--accent", accent);
     set("--accent-2", mix(accent, 0.3));
+    set("--on-accent", (0.299 * rgb[0] + 0.587 * rgb[1] + 0.114 * rgb[2]) / 255 > 0.55 ? "#140a02" : "#ffffff");
     set("--accent-glow", "rgba(" + rgb.join(",") + ",.35)");
     set("--accent-soft", "rgba(" + rgb.join(",") + ",.12)");
     set("--bg", th.bg || "#0b0b0c");
@@ -191,7 +192,9 @@
     items = items.concat(items);
     var html = items.map(function (label, i) {
       var w = 90 + ((i * 37) % 80);
-      return '<span class="clip" style="background:' + CLIP_COLORS[i % CLIP_COLORS.length] + ";min-width:" + w + 'px">' + esc(label) + "</span>";
+      var mono = S.theme && S.theme.clipStyle === "mono";
+      var style = mono ? (i % 3 === 0 ? "background:var(--accent);color:#fff" : "background:var(--surface-2);color:var(--text);box-shadow:inset 0 0 0 1px var(--line-2)") : "background:" + CLIP_COLORS[i % CLIP_COLORS.length];
+      return '<span class="clip" style="' + style + ";min-width:" + w + 'px">' + esc(label) + "</span>";
     }).join("");
     $("#track").innerHTML = '<div class="track-inner">' + html + html + "</div>";
   }

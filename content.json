@@ -470,11 +470,11 @@
     "fontHeading": "Alexandria",
     "fontBody": "Alexandria",
     "headingWeight": 700,
-    "accent": "#ff7a1a",
-    "bg": "#0b0b0c",
-    "surface": "#16161a",
-    "text": "#f4f1ea",
-    "muted": "#9a978f",
+    "accent": "#e3182d",
+    "bg": "#0d0a0b",
+    "surface": "#171113",
+    "text": "#f6f2f1",
+    "muted": "#a39a9b",
     "baseSize": 100,
     "headingScale": 100,
     "mobileScale": 100,
@@ -487,7 +487,8 @@
     "playIcon": "top-end",
     "showClient": true,
     "grain": true,
-    "timeline": true
+    "timeline": true,
+    "clipStyle": "mono"
   },
   "sections": [
     {
