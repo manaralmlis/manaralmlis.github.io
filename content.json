@@ -238,7 +238,7 @@
       "client": "",
       "wide": false,
       "video": "media/vmxj96evqb41.mp4",
-      "preview": "media/vmxj96evqb41-preview.mp4",
+      "preview": "",
       "poster": "media/vmxj96evqb41.jpg"
     },
     {
@@ -286,7 +286,7 @@
       "client": "",
       "wide": false,
       "video": "media/vmxj96ep6sde.mp4",
-      "preview": "media/vmxj96ep6sde-preview.mp4",
+      "preview": "",
       "poster": "media/vmxj96ep6sde.jpg"
     },
     {
@@ -350,7 +350,7 @@
       "client": "",
       "wide": false,
       "video": "media/vmxj96ekmwyr.mp4",
-      "preview": "media/vmxj96ekmwyr-preview.mp4",
+      "preview": "",
       "poster": "media/vmxj96ekmwyr.jpg"
     },
     {
@@ -366,7 +366,7 @@
       "client": "",
       "wide": false,
       "video": "media/vmxj96egyzkh.mp4",
-      "preview": "media/vmxj96egyzkh-preview.mp4",
+      "preview": "",
       "poster": "media/vmxj96egyzkh.jpg"
     },
     {
@@ -398,7 +398,7 @@
       "client": "",
       "wide": false,
       "video": "media/vmxj96esdqcb.mp4",
-      "preview": "media/vmxj96esdqcb-preview.mp4",
+      "preview": "",
       "poster": "media/vmxj96esdqcb.jpg"
     },
     {
@@ -533,19 +533,19 @@
   "theme": {
     "fontHeading": "Alexandria",
     "fontBody": "Alexandria",
-    "headingWeight": 700,
-    "accent": "#e3182d",
-    "bg": "#0d0a0b",
+    "headingWeight": 600,
+    "accent": "#c20013",
+    "bg": "#090707",
     "surface": "#171113",
     "text": "#f6f2f1",
     "muted": "#a39a9b",
-    "baseSize": 100,
-    "headingScale": 100,
-    "mobileScale": 100,
-    "cardTitleScale": 100,
-    "radius": 18,
+    "baseSize": 92,
+    "headingScale": 82,
+    "mobileScale": 91,
+    "cardTitleScale": 81,
+    "radius": 7,
     "buttonRadius": 999,
-    "spacing": 100,
+    "spacing": 103,
     "reelsPerRow": 4,
     "reelsPerRowMobile": 1.7,
     "playIcon": "top-end",
