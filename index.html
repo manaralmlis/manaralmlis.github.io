@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Manar Almlis — Video Editor & Motion Designer</title>
+  <meta name="description" content="Portfolio of Manar Almlis — creative video editing, motion graphics, VFX, cinematography and AI-assisted post-production. Damascus, Syria.">
+  <meta name="theme-color" content="#0b0b0c">
+  <meta property="og:title" content="Manar Almlis — Video Editor & Motion Designer">
+  <meta property="og:description" content="Creative editing, motion graphics, VFX and AI video for brands across the Arab world and Europe.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="media/w08.jpg">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0b0c'/%3E%3Ctext x='50%25' y='56%25' text-anchor='middle' dominant-baseline='middle' font-family='Arial Black,Arial' font-weight='900' font-size='34' fill='%23ff7a1a'%3EM%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600;700;800&family=Inter:wght@400;500;600&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+
+  <!-- ===== Header ===== -->
+  <header class="nav" id="top">
+    <a class="logo" href="#top"><span class="rec-dot"></span><span data-brand></span></a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="#work" data-i18n="nav.work"></a>
+      <a href="#services" data-i18n="nav.services"></a>
+      <a href="#about" data-i18n="nav.about"></a>
+      <a href="#contact" data-i18n="nav.contact"></a>
+    </nav>
+    <div class="nav-actions">
+      <button class="lang-btn" id="langBtn" type="button" aria-label="Switch language"></button>
+      <a class="btn btn-sm btn-accent nav-cta" data-wa href="#" target="_blank" rel="noopener" data-i18n="nav.cta"></a>
+      <button class="menu-btn" id="menuBtn" type="button" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
+    </div>
+  </header>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#work" data-i18n="nav.work"></a>
+    <a href="#services" data-i18n="nav.services"></a>
+    <a href="#about" data-i18n="nav.about"></a>
+    <a href="#contact" data-i18n="nav.contact"></a>
+    <a class="btn btn-accent" data-wa href="#" target="_blank" rel="noopener" data-i18n="nav.cta"></a>
+  </div>
+
+  <main>
+    <!-- ===== Hero ===== -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="kicker reveal"><span class="rec">REC</span> <span data-c="hero.kicker"></span></p>
+          <h1 class="hero-title reveal" data-c="hero.title"></h1>
+          <p class="hero-sub reveal" data-c="hero.subtitle"></p>
+          <div class="hero-ctas reveal">
+            <a class="btn btn-accent" href="#work" data-i18n="hero.view"></a>
+            <a class="btn btn-ghost" data-wa href="#" target="_blank" rel="noopener" data-i18n="hero.start"></a>
+          </div>
+          <div class="hero-meta reveal">
+            <span class="meta-item"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg><span data-c="location"></span></span>
+            <span class="meta-item avail"><span class="pulse"></span><span data-i18n="hero.available"></span></span>
+          </div>
+        </div>
+        <div class="hero-visual reveal" id="heroVisual" aria-hidden="true"></div>
+      </div>
+      <div class="timeline" aria-hidden="true">
+        <div class="tc"><span id="timecode">00:00:00:00</span></div>
+        <div class="track" id="track"></div>
+      </div>
+    </section>
+
+    <!-- ===== Stats ===== -->
+    <section class="stats container" id="stats"></section>
+
+    <!-- ===== Work ===== -->
+    <section class="section" id="work">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow" data-i18n="work.eyebrow"></p>
+          <h2 class="section-title" data-i18n="work.title"></h2>
+          <p class="section-sub" data-i18n="work.sub"></p>
+        </div>
+        <div class="filters" id="filters" role="tablist"></div>
+        <div class="featured" id="featured"></div>
+        <div class="carousel">
+          <button class="car-btn car-prev" id="carPrev" type="button" aria-label="Scroll left"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+          <div class="car-track" id="grid"></div>
+          <button class="car-btn car-next" id="carNext" type="button" aria-label="Scroll right"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+        </div>
+        <div class="car-foot">
+          <div class="car-progress"><span id="carBar"></span></div>
+          <span class="car-count" id="carCount"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Services ===== -->
+    <section class="section section-alt" id="services">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow" data-i18n="services.eyebrow"></p>
+          <h2 class="section-title" data-i18n="services.title"></h2>
+        </div>
+        <div class="services" id="servicesGrid"></div>
+      </div>
+    </section>
+
+    <!-- ===== About ===== -->
+    <section class="section" id="about">
+      <div class="container about-grid">
+        <div class="about-photo reveal" id="aboutPhoto"></div>
+        <div class="about-copy">
+          <p class="eyebrow" data-i18n="about.eyebrow"></p>
+          <h2 class="section-title reveal" data-c="about.title"></h2>
+          <p class="about-text reveal" data-c="about.text"></p>
+          <div class="edu reveal">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></svg>
+            <span data-c="about.education"></span>
+          </div>
+          <p class="mini-label" data-i18n="about.tools"></p>
+          <div class="tools" id="tools"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Clients ===== -->
+    <section class="section section-tight" id="clients">
+      <div class="container">
+        <p class="eyebrow center" data-i18n="clients.eyebrow"></p>
+        <div class="clients" id="clientList"></div>
+        <div class="countries" id="countries"></div>
+      </div>
+    </section>
+
+    <!-- ===== Testimonials (hidden when empty) ===== -->
+    <section class="section section-alt" id="testimonials" hidden>
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow" data-i18n="testi.eyebrow"></p>
+          <h2 class="section-title" data-i18n="testi.title"></h2>
+        </div>
+        <div class="testi" id="testiGrid"></div>
+      </div>
+    </section>
+
+    <!-- ===== Contact ===== -->
+    <section class="section contact" id="contact">
+      <div class="container contact-grid">
+        <div>
+          <p class="eyebrow" data-i18n="contact.eyebrow"></p>
+          <h2 class="contact-title" data-i18n="contact.title"></h2>
+          <p class="section-sub" data-i18n="contact.sub"></p>
+          <div class="contact-links" id="contactLinks"></div>
+        </div>
+        <form class="brief" id="brief" novalidate>
+          <p class="brief-title" data-i18n="form.title"></p>
+          <label><span data-i18n="form.name"></span><input name="name" required autocomplete="name"></label>
+          <label><span data-i18n="form.type"></span>
+            <select name="type" id="typeSelect"></select>
+          </label>
+          <label><span data-i18n="form.msg"></span><textarea name="msg" rows="4"></textarea></label>
+          <button class="btn btn-accent btn-block" type="submit">
+            <svg viewBox="0 0 24 24" aria-hidden="true" class="wa-ico"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2c.1.2.1.4 0 .6l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>
+            <span data-i18n="form.send"></span>
+          </button>
+          <p class="form-note" data-i18n="form.note"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-row">
+      <span class="logo"><span class="rec-dot"></span><span data-brand></span></span>
+      <span class="copy">© <span id="year"></span> <span data-c="name"></span></span>
+      <a href="#top" class="to-top" data-i18n="footer.top"></a>
+    </div>
+  </footer>
+
+  <!-- ===== Video lightbox ===== -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="lb-backdrop" data-close></div>
+    <div class="lb-inner">
+      <button class="lb-close" data-close aria-label="Close">✕</button>
+      <button class="lb-nav lb-prev" id="lbPrev" aria-label="Previous">‹</button>
+      <div class="lb-stage" id="lbStage"></div>
+      <button class="lb-nav lb-next" id="lbNext" aria-label="Next">›</button>
+      <div class="lb-info">
+        <div class="lb-tags" id="lbTags"></div>
+        <h3 id="lbTitle"></h3>
+        <p id="lbDesc"></p>
+        <p class="lb-client" id="lbClient"></p>
+      </div>
+    </div>
+  </div>
+
+  <script src="content.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
