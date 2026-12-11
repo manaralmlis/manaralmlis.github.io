@@ -97,7 +97,7 @@
   P.setResolver(function (p) { var c = clean(p); return pending[c] ? pending[c].url : p; });
   var renderTimer;
   function rerender(now) { clearTimeout(renderTimer); if (now) P.render(); else renderTimer = setTimeout(function () { P.render(); }, 140); }
-  function changed(render) { refreshBar(); if (render) rerender(render === "now"); }
+  function changed(render) { refreshBar(); if (render) rerender(render === "now"); sendPhone(); }
   function referencedPaths() {
     var s = {};
     (data.works || []).forEach(function (w) { ["video", "preview", "poster"].forEach(function (k) { if (w[k]) s[clean(w[k])] = true; }); });
@@ -134,6 +134,35 @@
     acctBtn.classList.toggle("connected", !!cfg.token);
     langBtn.querySelector(".lng").textContent = P.lang === "ar" ? "English" : "عربي";
   }
+
+  /* ======================= live phone preview (desktop) ======================= */
+  var phoneFrame = h("iframe", { title: "معاينة الموبايل", src: "./?phone" });
+  var phoneDevice = h("div", { class: "ed-ph-device" }, [phoneFrame]);
+  var phoneStage = h("div", { class: "ed-ph-stage" }, [phoneDevice]);
+  var phonePane = h("aside", { class: "ed-phonepane ed-ui" }, [h("div", { class: "ed-ph-head" }, [h("span", { class: "ed-ph-dot" }), h("b", { text: "معاينة الموبايل" }), "— بتتحدّث مع كل تعديل"]), phoneStage]);
+  var phoneReady = false, phoneTimer;
+  phoneFrame.addEventListener("load", function () { try { var d = phoneFrame.contentDocument; d.head.appendChild(Object.assign(d.createElement("style"), { textContent: "html{scrollbar-width:none}::-webkit-scrollbar{display:none}.reveal{opacity:1!important;transform:none!important;transition:none!important}" })); } catch (err) {} });
+  function fitPhone() { var s = Math.min(1, (phoneStage.clientHeight - 4) / 844, (phoneStage.clientWidth - 24) / 390); phoneDevice.style.transform = "translateX(-50%) scale(" + s + ")"; }
+  window.addEventListener("resize", fitPhone);
+  function phoneData() {
+    var d = clone(data);
+    function sw(v) { var c = clean(v); return pending[c] ? pending[c].url : (typeof published !== "undefined" && published[c]) ? published[c].url : v; }
+    (d.works || []).forEach(function (w) { ["video", "preview", "poster"].forEach(function (k) { if (w[k]) w[k] = sw(w[k]); }); });
+    if (d.photo) d.photo = sw(d.photo); if (d.photoHero) d.photoHero = sw(d.photoHero);
+    return d;
+  }
+  function sendPhone() {
+    clearTimeout(phoneTimer);
+    phoneTimer = setTimeout(function () {
+      if (!phoneReady || !data || phonePane.hidden || !phoneFrame.contentWindow) return;
+      phoneFrame.contentWindow.postMessage({ type: "portfolio-preview", data: phoneData(), lang: P.lang }, location.origin);
+    }, 200);
+  }
+  window.addEventListener("message", function (ev) { if (ev.origin === location.origin && ev.data && ev.data.type === "portfolio-ready" && ev.source === phoneFrame.contentWindow) { phoneReady = true; sendPhone(); } });
+  var phoneOn = LS.get("pf.phone") !== "0";
+  function setPhone(on) { phoneOn = on; LS.set("pf.phone", on ? "1" : "0"); phonePane.hidden = !on; document.body.classList.toggle("ed-split", on); phoneBtn.classList.toggle("on", on); if (on) { fitPhone(); sendPhone(); } }
+  var phoneBtn = h("button", { type: "button", class: "ed-btn ed-phbtn", title: "إظهار/إخفاء معاينة الموبايل", onclick: function () { setPhone(!phoneOn); } }, [h("span", { html: '<svg viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg>' }), h("span", { class: "l", text: "معاينة موبايل" })]);
+  bar.insertBefore(phoneBtn, cleanBtn);
 
   /* ======================= inline text editing ======================= */
   var EDITABLE = "[data-c],[data-i18n],[data-edit],[data-raw]";
@@ -678,7 +707,8 @@
   document.body.classList.add("editing");
   if (!matchMedia("(hover: hover)").matches) document.body.classList.add("ed-touch");
   [["#lbTitle", "اسم المشروع"], ["#lbDesc", "اكتب وصف قصير للمشروع (اختياري)…"]].forEach(function (s) { var el = $(s[0]); if (el) { el.setAttribute("contenteditable", "true"); el.setAttribute("data-ph", s[1]); el.spellcheck = false; } });
-  document.addEventListener("portfolio:render", function () { if (data) decorate(); });
+  document.addEventListener("portfolio:render", function () { if (data) { decorate(); sendPhone(); } });
+  document.body.appendChild(phonePane); setPhone(phoneOn);
 
   async function start() {
     var json = null;
