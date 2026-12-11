@@ -128,6 +128,7 @@
   }
 
   function renderFilters() {
+    if (!$("#filters")) return;   // filter chips removed from the page
     var counts = {};
     S.works.forEach(function (w) { (w.tags || []).forEach(function (tg) { counts[tg] = (counts[tg] || 0) + 1; }); });
     var chips = [{ id: "all", label: ui("work.all"), n: S.works.length }].concat(

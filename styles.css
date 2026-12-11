@@ -210,7 +210,7 @@ html[lang="ar"] .section-title { line-height: 1.3; letter-spacing: 0; }
 .chip small { opacity: .55; margin-inline-start: 4px; }
 
 /* ===== Featured + carousel ===== */
-.featured { display: grid; gap: 16px; margin-bottom: 18px; }
+.featured { display: grid; gap: 16px; margin-top: clamp(28px, 4vw, 44px); }
 .featured:empty { display: none; }
 .carousel { position: relative; --gap: clamp(10px, 1.4vw, 18px); --per: 4; }
 .car-track {
