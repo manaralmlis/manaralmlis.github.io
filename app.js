@@ -209,13 +209,17 @@
   }
 
   function renderAbout() {
-    var box = $("#aboutPhoto");
-    var initial = (S.brand || "M").trim()[0];
-    box.innerHTML = '<div class="mono">' + esc(initial) + '</div><span class="badge frame-tag"><span class="rec-dot"></span>' + esc(t(S.name)) + "</span>";
+    // Photo box only appears when media/photo.jpg exists; otherwise the text takes the full width.
+    var box = $("#aboutPhoto"), grid = box.parentNode;
+    box.hidden = true; grid.classList.add("no-photo");
     if (S.photo) {
       var img = new Image();
       img.alt = t(S.name);
-      img.onload = function () { box.querySelector(".mono").replaceWith(img); };
+      img.onload = function () {
+        box.innerHTML = '<span class="badge frame-tag"><span class="rec-dot"></span>' + esc(t(S.name)) + "</span>";
+        box.insertBefore(img, box.firstChild);
+        box.hidden = false; grid.classList.remove("no-photo");
+      };
       img.src = S.photo;
     }
     $("#tools").innerHTML = S.tools.map(function (x) {
