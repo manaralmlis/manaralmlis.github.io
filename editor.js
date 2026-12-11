@@ -654,7 +654,8 @@
   async function publish() {
     if (document.activeElement && document.activeElement.isContentEditable) document.activeElement.blur();
     if (!dirtyCount()) { toast("ما في تعديلات جديدة"); return; }
-    if (!cfg.token) { openLogin(); return; }
+    if (LOCAL) return publishLocal();
+    if (!cfg.token) { show(remoteModal); return; }
     var refs = referencedPaths();
     var uploads = Object.keys(pending).filter(function (p) { return refs[p]; });
     var deletes = Object.keys(toDelete).filter(function (p) { return !refs[p]; });
@@ -691,6 +692,42 @@
       pubOpen.hidden = true; pubActions.hidden = false;
     }
   }
+  /* publish through the local editor app (this computer is already logged in to GitHub: no key) */
+  var LOCAL = false;
+  async function publishLocal() {
+    var refs = referencedPaths();
+    var uploads = Object.keys(pending).filter(function (p) { return refs[p]; });
+    var deletes = Object.keys(toDelete).filter(function (p) { return !refs[p]; });
+    pubTitle.textContent = "عم ينشر…"; pubText.textContent = "لا تسكّر الصفحة."; pubActions.hidden = true; pubBarIn.style.width = "10%"; show(pubModal);
+    try {
+      var files = [];
+      for (var i = 0; i < uploads.length; i++) {
+        pubText.textContent = "عم يجهّز " + (i + 1) + " من " + uploads.length + "…";
+        files.push({ path: uploads[i], base64: await blobToBase64(pending[uploads[i]].blob) });
+        pubBarIn.style.width = Math.round(10 + 40 * (i + 1) / uploads.length) + "%";
+      }
+      pubText.textContent = "عم يرفع على الموقع…"; pubBarIn.style.width = "60%";
+      var r = await fetch("/api/publish", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ content: JSON.stringify(data, null, 2) + "\n", files: files, deletes: deletes }) });
+      var j = await r.json();
+      if (!r.ok || !j.ok) throw new Error(j.error || ("خطأ " + r.status));
+      pubBarIn.style.width = "100%";
+      pendingKeep(); toDelete = {}; baseJSON = JSON.stringify(data);
+      pubTitle.textContent = "انتشر التحديث ✓";
+      pubText.textContent = "الموقع بيتحدّث للكل خلال دقيقة أو دقيقتين، واللي فاتحينه بيتحدّث عندهم لحاله.";
+      pubOpen.href = "https://manaralmlis.github.io/"; pubOpen.hidden = false; pubActions.hidden = false; refreshBar(); decorate();
+    } catch (err) {
+      pubTitle.textContent = "ما زبط النشر";
+      pubText.textContent = (err.message || String(err)) + " — تأكد إنك متصل بالإنترنت وجرّب مرة تانية.";
+      pubOpen.hidden = true; pubActions.hidden = false;
+    }
+  }
+  var remoteModal = modal("النشر بيصير من كمبيوترك", [
+    h("p", { text: "لتنشر بدون أي مفتاح، افتح وضع التعديل من أيقونة \"تعديل الموقع\" بمجلد سيفي على الكمبيوتر. هي بتنشر بحسابك المسجّل على الكمبيوتر مباشرة." }),
+    h("p", { text: "التعديلات اللي عملتها هون ما رح تنحفظ إذا سكّرت الصفحة." }),
+    h("div", { class: "ed-actions" }, [h("button", { type: "button", class: "ed-btn acc", text: "تمام", onclick: function () { hide(remoteModal); } }),
+      h("button", { type: "button", class: "ed-btn", text: "عندي مفتاح (متقدم)", onclick: function () { hide(remoteModal); openLogin(); } })])
+  ]);
+
   // after publishing, uploaded files now exist on the server, but keep the local copies for this session so previews don't reload
   var published = {};
   function pendingKeep() { Object.keys(pending).forEach(function (p) { published[p] = pending[p]; }); pending = {}; P.setResolver(function (p) { var c = clean(p); return pending[c] ? pending[c].url : published[c] ? published[c].url : p; }); }
@@ -703,7 +740,7 @@
   window.addEventListener("beforeunload", function (e) { if (dirtyCount()) { e.preventDefault(); e.returnValue = ""; } });
 
   /* ======================= boot ======================= */
-  [bar, drawer, coverModal, loginModal, pubModal, toastEl, fileInput].forEach(function (el) { document.body.appendChild(el); });
+  [bar, drawer, coverModal, loginModal, remoteModal, pubModal, toastEl, fileInput].forEach(function (el) { document.body.appendChild(el); });
   document.body.classList.add("editing");
   if (!matchMedia("(hover: hover)").matches) document.body.classList.add("ed-touch");
   [["#lbTitle", "اسم المشروع"], ["#lbDesc", "اكتب وصف قصير للمشروع (اختياري)…"]].forEach(function (s) { var el = $(s[0]); if (el) { el.setAttribute("contenteditable", "true"); el.setAttribute("data-ph", s[1]); el.spellcheck = false; } });
@@ -712,6 +749,8 @@
 
   async function start() {
     var json = null;
+    try { var pr = await fetch("/api/ping", { cache: "no-store" }); LOCAL = pr.ok && (await pr.json()).local === true; } catch (e) {}
+    if (LOCAL) { acctBtn.hidden = true; data = P.data; baseJSON = JSON.stringify(data); decorate(); toast("اكبس على أي كلام لتعدّله. لما تخلص اكبس نشر التحديث."); return; }
     if (cfg.token) {
       try {
         var r = await fetch("https://api.github.com/repos/" + cfg.owner + "/" + cfg.repo + "/contents/content.json?ref=" + cfg.branch + "&t=" + Date.now(), { headers: Object.assign(ghHeaders(), { Accept: "application/vnd.github.raw+json" }) });

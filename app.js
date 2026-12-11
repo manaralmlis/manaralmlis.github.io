@@ -494,8 +494,21 @@
       if (e.data.scrollTo) { var el = document.getElementById(e.data.scrollTo); if (el) el.scrollIntoView({ behavior: "smooth" }); }
     }
   });
+  var lastJSON = "";
   fetch("content.json", { cache: "no-cache" })
-    .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
-    .then(function (data) { if (!S) { S = data; renderAll(); } if (inPanel) window.parent.postMessage({ type: "portfolio-ready" }, location.origin); })
+    .then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); })
+    .then(function (txt) { lastJSON = txt; var data = JSON.parse(txt); if (!S) { S = data; renderAll(); } if (inPanel) window.parent.postMessage({ type: "portfolio-ready" }, location.origin); })
     .catch(function (err) { console.error("Could not load content.json", err); });
+
+  /* visitors who keep the page open get new content by themselves (checked every minute while the tab is visible) */
+  function checkForUpdate() {
+    if (EDIT || inPanel || document.hidden || !lastJSON || lb.classList.contains("open")) return;
+    fetch("content.json", { cache: "no-cache" }).then(function (r) { return r.ok ? r.text() : null; }).then(function (txt) {
+      if (!txt || txt === lastJSON) return;
+      lastJSON = txt;
+      try { S = JSON.parse(txt); renderAll(); } catch (e) {}
+    }).catch(function () {});
+  }
+  setInterval(checkForUpdate, 60000);
+  document.addEventListener("visibilitychange", function () { if (!document.hidden) checkForUpdate(); });
 })();
