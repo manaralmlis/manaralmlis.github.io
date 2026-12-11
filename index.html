@@ -44,7 +44,7 @@
 
   <main>
     <!-- ===== Hero ===== -->
-    <section class="hero">
+    <section class="hero" id="hero" data-section="hero">
       <div class="container hero-grid">
         <div class="hero-copy">
           <p class="kicker reveal"><span class="rec">REC</span> <span data-c="hero.kicker"></span></p>
@@ -68,10 +68,10 @@
     </section>
 
     <!-- ===== Stats ===== -->
-    <section class="stats container" id="stats"></section>
+    <section class="stats container" id="stats" data-section="stats"></section>
 
     <!-- ===== Work ===== -->
-    <section class="section" id="work">
+    <section class="section" id="work" data-section="work">
       <div class="container">
         <div class="section-head">
           <p class="eyebrow" data-i18n="work.eyebrow"></p>
@@ -92,7 +92,7 @@
     </section>
 
     <!-- ===== Services ===== -->
-    <section class="section section-alt" id="services">
+    <section class="section section-alt" id="services" data-section="services">
       <div class="container">
         <div class="section-head">
           <p class="eyebrow" data-i18n="services.eyebrow"></p>
@@ -103,7 +103,7 @@
     </section>
 
     <!-- ===== About ===== -->
-    <section class="section" id="about">
+    <section class="section" id="about" data-section="about">
       <div class="container about-grid">
         <div class="about-photo reveal" id="aboutPhoto"></div>
         <div class="about-copy">
@@ -121,7 +121,7 @@
     </section>
 
     <!-- ===== Clients ===== -->
-    <section class="section section-tight" id="clients">
+    <section class="section section-tight" id="clients" data-section="clients">
       <div class="container">
         <p class="eyebrow center" data-i18n="clients.eyebrow"></p>
         <div class="clients" id="clientList"></div>
@@ -130,7 +130,7 @@
     </section>
 
     <!-- ===== Testimonials (hidden when empty) ===== -->
-    <section class="section section-alt" id="testimonials" hidden>
+    <section class="section section-alt" id="testimonials" data-section="testimonials">
       <div class="container">
         <div class="section-head">
           <p class="eyebrow" data-i18n="testi.eyebrow"></p>
@@ -141,7 +141,7 @@
     </section>
 
     <!-- ===== Contact ===== -->
-    <section class="section contact" id="contact">
+    <section class="section contact" id="contact" data-section="contact">
       <div class="container contact-grid">
         <div>
           <p class="eyebrow" data-i18n="contact.eyebrow"></p>
@@ -183,7 +183,6 @@
       <div class="lb-stage" id="lbStage"></div>
       <button class="lb-nav lb-next" id="lbNext" aria-label="Next">›</button>
       <div class="lb-info">
-        <div class="lb-tags" id="lbTags"></div>
         <h3 id="lbTitle"></h3>
         <p id="lbDesc"></p>
         <p class="lb-client" id="lbClient"></p>
@@ -191,7 +190,6 @@
     </div>
   </div>
 
-  <script src="content.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

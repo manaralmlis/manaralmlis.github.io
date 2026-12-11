@@ -1,0 +1,610 @@
+{
+  "brand": "MANAR ALMLIS",
+  "name": {
+    "en": "Manar Amar Almlis",
+    "ar": "منار عمار المليص"
+  },
+  "role": {
+    "en": "Video Editor & Motion Designer",
+    "ar": "مونتير ومصمم موشن غرافيك"
+  },
+  "location": {
+    "en": "Damascus, Syria",
+    "ar": "دمشق، سوريا"
+  },
+  "photo": "media/photo.jpg",
+  "photoHero": "media/photo-hero.jpg",
+  "whatsapp": "963952651066",
+  "instagram": "manar.a.edits",
+  "email": "",
+  "hero": {
+    "kicker": {
+      "en": "Video Editor · Motion Designer · Cinematographer",
+      "ar": "مونتاج · موشن غرافيك · تصوير"
+    },
+    "title": {
+      "en": "Edits that make people *stop scrolling.*",
+      "ar": "مونتاج يجعل المشاهد *يتوقف عن التمرير.*"
+    },
+    "subtitle": {
+      "en": "I turn ideas and raw footage into visual stories — creative editing, motion graphics, VFX and AI-assisted production for brands and creators across the Arab world and Europe.",
+      "ar": "أحوّل الأفكار واللقطات الخام إلى قصص بصرية: مونتاج إبداعي، وموشن غرافيك، ومؤثرات بصرية، وإنتاج بمساعدة الذكاء الاصطناعي، لعلامات تجارية وصنّاع محتوى في العالم العربي وأوروبا."
+    },
+    "showcase": [
+      "w08",
+      "w07",
+      "w06"
+    ]
+  },
+  "stats": [
+    {
+      "value": "3+",
+      "label": {
+        "en": "Years of experience",
+        "ar": "سنوات خبرة"
+      }
+    },
+    {
+      "value": "15+",
+      "label": {
+        "en": "Showcased projects",
+        "ar": "مشروع معروض"
+      }
+    },
+    {
+      "value": "5",
+      "label": {
+        "en": "Countries served",
+        "ar": "دول عملت فيها"
+      }
+    },
+    {
+      "value": "7",
+      "label": {
+        "en": "Specialties",
+        "ar": "تخصصات"
+      }
+    }
+  ],
+  "about": {
+    "title": {
+      "en": "Ideas, turned into visual experiences.",
+      "ar": "أفكار تتحوّل إلى تجارب بصرية."
+    },
+    "text": {
+      "en": "I'm a video editor, motion designer and photographer with 3 years of experience in visual content, creative editing and cinematography. I blend artistic sense, visual storytelling and modern techniques — with obsessive attention to detail, quality and direction. I've worked on local and international projects across Arab and European markets, and I integrate AI into both production and post-production.",
+      "ar": "مونتير ومصمم موشن غرافيك ومصوّر، أمتلك خبرة 3 سنوات في صناعة المحتوى البصري والمونتاج الإبداعي والتصوير. أعمل على تحويل الأفكار إلى تجارب بصرية تجمع بين الحس الفني والسرد البصري والتقنيات الحديثة، مع اهتمام بالتفاصيل والجودة والإخراج. عملت على مشاريع محلية ودولية في عدة أسواق عربية وأوروبية، وأوظّف تقنيات الذكاء الاصطناعي في مراحل الإنتاج وما بعد الإنتاج."
+    },
+    "education": {
+      "en": "Mechatronics Engineering — Damascus University, 4th year",
+      "ar": "هندسة الميكاترونكس — جامعة دمشق، السنة الرابعة"
+    }
+  },
+  "tools": [
+    {
+      "short": "Ae",
+      "name": "After Effects",
+      "color": "#9999ff"
+    },
+    {
+      "short": "Pr",
+      "name": "Premiere Pro",
+      "color": "#9999ff"
+    },
+    {
+      "short": "Ps",
+      "name": "Photoshop",
+      "color": "#31a8ff"
+    },
+    {
+      "short": "Hf",
+      "name": "Higgsfield AI",
+      "color": "#d4ff3a"
+    }
+  ],
+  "services": [
+    {
+      "icon": "cut",
+      "title": {
+        "en": "Creative Video Editing",
+        "ar": "مونتاج إبداعي"
+      },
+      "text": {
+        "en": "Pacing, rhythm and hooks built for retention.",
+        "ar": "إيقاع مدروس وبدايات جاذبة تُبقي المشاهد حتى النهاية."
+      }
+    },
+    {
+      "icon": "motion",
+      "title": {
+        "en": "Motion Graphics",
+        "ar": "موشن غرافيك"
+      },
+      "text": {
+        "en": "Kinetic typography, infographics and animated branding.",
+        "ar": "نصوص متحركة، وإنفوغرافيك، وهويات بصرية متحركة."
+      }
+    },
+    {
+      "icon": "camera",
+      "title": {
+        "en": "Cinematography & Photography",
+        "ar": "تصوير سينمائي وفوتوغرافي"
+      },
+      "text": {
+        "en": "On-set shooting, drone and product photography.",
+        "ar": "تصوير ميداني، وتصوير جوي بالدرون، وتصوير منتجات."
+      }
+    },
+    {
+      "icon": "ad",
+      "title": {
+        "en": "Commercial & Social Media Ads",
+        "ar": "إعلانات تجارية ولمنصات التواصل"
+      },
+      "text": {
+        "en": "Ads that sell — from concept to final export.",
+        "ar": "إعلانات تبيع، من الفكرة حتى التصدير النهائي."
+      }
+    },
+    {
+      "icon": "vfx",
+      "title": {
+        "en": "Visual Effects & Compositing",
+        "ar": "مؤثرات بصرية ودمج"
+      },
+      "text": {
+        "en": "Virtual sets, tracking, keying and clean composites.",
+        "ar": "استوديوهات افتراضية، وتتبّع حركة، وكروما، ودمج احترافي."
+      }
+    },
+    {
+      "icon": "color",
+      "title": {
+        "en": "Cinematic Color Grading",
+        "ar": "تلوين سينمائي"
+      },
+      "text": {
+        "en": "A consistent, cinematic look that fits your brand.",
+        "ar": "مظهر سينمائي متّسق يناسب هوية العلامة التجارية."
+      }
+    },
+    {
+      "icon": "ai",
+      "title": {
+        "en": "AI-Assisted Post-Production",
+        "ar": "ما بعد الإنتاج بالذكاء الاصطناعي"
+      },
+      "text": {
+        "en": "AI workflows for faster delivery and new possibilities.",
+        "ar": "أدوات ذكاء اصطناعي لتسليم أسرع وإمكانيات إبداعية جديدة."
+      }
+    }
+  ],
+  "clients": [
+    "Tia Production",
+    "Qariba",
+    "Freelance Projects"
+  ],
+  "countries": [
+    {
+      "flag": "🇸🇾",
+      "name": {
+        "en": "Syria",
+        "ar": "سوريا"
+      }
+    },
+    {
+      "flag": "🇮🇶",
+      "name": {
+        "en": "Iraq",
+        "ar": "العراق"
+      }
+    },
+    {
+      "flag": "🇪🇬",
+      "name": {
+        "en": "Egypt",
+        "ar": "مصر"
+      }
+    },
+    {
+      "flag": "🇦🇪",
+      "name": {
+        "en": "UAE",
+        "ar": "الإمارات"
+      }
+    },
+    {
+      "flag": "🇧🇪",
+      "name": {
+        "en": "Belgium",
+        "ar": "بلجيكا"
+      }
+    }
+  ],
+  "testimonials": [],
+  "works": [
+    {
+      "id": "w15",
+      "title": {
+        "en": "Qura Al-Sham — Real Estate Film",
+        "ar": "قرى الشام — فيلم عقاري"
+      },
+      "desc": {
+        "en": "Aerial cinematography with tracked 3D labels and location callouts for a commercial project.",
+        "ar": "تصوير جوي مع عناوين ثلاثية الأبعاد متتبّعة لمشروع تجاري."
+      },
+      "client": "Qura Al-Sham",
+      "wide": true,
+      "video": "media/w15.mp4",
+      "preview": "media/w15-preview.mp4",
+      "poster": "media/w15.jpg"
+    },
+    {
+      "id": "w08",
+      "title": {
+        "en": "EBRO Real Estate",
+        "ar": "إبرو للعقارات"
+      },
+      "desc": {
+        "en": "AI-built luxury set, composited presenter and animated service icons. Delivered in 4K.",
+        "ar": "استوديو فاخر مُنشأ بالذكاء الاصطناعي، ودمج المقدّمة، وأيقونات خدمات متحركة. بدقة 4K."
+      },
+      "client": "EBRO Real Estate",
+      "wide": false,
+      "video": "media/w08.mp4",
+      "preview": "media/w08-preview.mp4",
+      "poster": "media/w08.jpg"
+    },
+    {
+      "id": "w07",
+      "title": {
+        "en": "EXU Pro Motion — Solar Energy",
+        "ar": "EXU — طاقة شمسية"
+      },
+      "desc": {
+        "en": "French-language ad for a Belgian solar company: kinetic captions, light-trail transitions, product set.",
+        "ar": "إعلان باللغة الفرنسية لشركة طاقة شمسية في بلجيكا: نصوص متحركة، وانتقالات ضوئية، واستوديو للمنتج."
+      },
+      "client": "EXU — Belgium",
+      "wide": false,
+      "video": "media/w07.mp4",
+      "preview": "media/w07-preview.mp4",
+      "poster": "media/w07.jpg"
+    },
+    {
+      "id": "w06",
+      "title": {
+        "en": "Tia Real Collagen Plus",
+        "ar": "تيا كولاجين"
+      },
+      "desc": {
+        "en": "Beauty product ad with a warm, glowing set, product reveals and golden typography.",
+        "ar": "إعلان لمنتج تجميل في استوديو دافئ، مع إبراز المنتج ونصوص ذهبية."
+      },
+      "client": "Tia Production",
+      "wide": false,
+      "video": "media/w06.mp4",
+      "preview": "media/w06-preview.mp4",
+      "poster": "media/w06.jpg"
+    },
+    {
+      "id": "w03",
+      "title": {
+        "en": "Busla — Q2 Campaign",
+        "ar": "بوصلة — حملة الربع الثاني"
+      },
+      "desc": {
+        "en": "Presenter keyed into a virtual studio, animated Iraq map and brand graphics.",
+        "ar": "دمج المقدّم في استوديو افتراضي، مع خريطة متحركة للعراق ورسوميات العلامة التجارية."
+      },
+      "client": "Busla — Iraq",
+      "wide": false,
+      "video": "media/w03.mp4",
+      "preview": "media/w03-preview.mp4",
+      "poster": "media/w03.jpg"
+    },
+    {
+      "id": "w13",
+      "title": {
+        "en": "Qariba — Digital Identity",
+        "ar": "قريبة — الهوية الرقمية"
+      },
+      "desc": {
+        "en": "Glassmorphism UI animations and neon icons explaining digital identity.",
+        "ar": "تحريك واجهات زجاجية وأيقونات نيون لشرح مفهوم الهوية الرقمية."
+      },
+      "client": "Qariba",
+      "wide": false,
+      "video": "media/w13.mp4",
+      "preview": "media/w13-preview.mp4",
+      "poster": "media/w13.jpg"
+    },
+    {
+      "id": "w05",
+      "title": {
+        "en": "My-Home Style — App Launch",
+        "ar": "My-Home Style — إطلاق تطبيق"
+      },
+      "desc": {
+        "en": "Neon-blue product set, HUD elements and app promo for a home-goods store.",
+        "ar": "استوديو بإضاءة نيون زرقاء، وعناصر HUD، وترويج لتطبيق متجر أدوات منزلية."
+      },
+      "client": "My-Home Style",
+      "wide": false,
+      "video": "media/w05.mp4",
+      "preview": "media/w05-preview.mp4",
+      "poster": "media/w05.jpg"
+    },
+    {
+      "id": "w02",
+      "title": {
+        "en": "Network Expansion 2026",
+        "ar": "توسّع الشبكة 2026"
+      },
+      "desc": {
+        "en": "Before/after breakdown: raw studio shot rebuilt into a branded set with map animations.",
+        "ar": "قبل وبعد: لقطة خام تحوّلت إلى استوديو بهوية العلامة التجارية مع خرائط متحركة."
+      },
+      "client": "",
+      "wide": false,
+      "video": "media/w02.mp4",
+      "preview": "media/w02-preview.mp4",
+      "poster": "media/w02.jpg"
+    },
+    {
+      "id": "w01",
+      "title": {
+        "en": "Mental Health Explainer",
+        "ar": "شرح الصحة النفسية"
+      },
+      "desc": {
+        "en": "Educational reel with 3D elements, particle effects and bilingual typography.",
+        "ar": "مقطع توعوي بعناصر ثلاثية الأبعاد، وتأثيرات جزيئات، ونصوص بلغتين."
+      },
+      "client": "",
+      "wide": false,
+      "video": "media/w01.mp4",
+      "preview": "media/w01-preview.mp4",
+      "poster": "media/w01.jpg"
+    },
+    {
+      "id": "w04",
+      "title": {
+        "en": "Training Time — Kosmetik Schule",
+        "ar": "Training Time — أكاديمية تجميل"
+      },
+      "desc": {
+        "en": "Multi-screen promo for a beauty academy — every frame tells a story.",
+        "ar": "إعلان متعدد الشاشات لأكاديمية تجميل، كل إطار فيه يروي قصة."
+      },
+      "client": "Training Time",
+      "wide": false,
+      "video": "media/w04.mp4",
+      "preview": "media/w04-preview.mp4",
+      "poster": "media/w04.jpg"
+    },
+    {
+      "id": "w09",
+      "title": {
+        "en": "Skin Clinic — Collagen",
+        "ar": "عيادة بشرة — كولاجين"
+      },
+      "desc": {
+        "en": "Doctor reel with a rebuilt warm office set and clean animated captions.",
+        "ar": "مقطع لطبيب مع إعادة بناء عيادته باستوديو دافئ ونصوص متحركة أنيقة."
+      },
+      "client": "",
+      "wide": false,
+      "video": "media/w09.mp4",
+      "preview": "media/w09-preview.mp4",
+      "poster": "media/w09.jpg"
+    },
+    {
+      "id": "w12",
+      "title": {
+        "en": "Smile Design — Dental Clinic",
+        "ar": "تصميم الابتسامة — عيادة أسنان"
+      },
+      "desc": {
+        "en": "Soft cinematic grade, 3D teeth inserts and elegant Arabic typography.",
+        "ar": "تلوين سينمائي ناعم، عناصر أسنان ثلاثية الأبعاد، وخط عربي أنيق."
+      },
+      "client": "",
+      "wide": false,
+      "video": "media/w12.mp4",
+      "preview": "media/w12-preview.mp4",
+      "poster": "media/w12.jpg"
+    },
+    {
+      "id": "w10",
+      "title": {
+        "en": "Dental Hygiene Awareness",
+        "ar": "توعية — التعقيم في عيادة الأسنان"
+      },
+      "desc": {
+        "en": "Retention-focused reel with question-card reveals and countdown structure.",
+        "ar": "مقطع مصمَّم لإبقاء المشاهد، ببطاقات أسئلة وعدّ تنازلي."
+      },
+      "client": "",
+      "wide": false,
+      "video": "media/w10.mp4",
+      "preview": "media/w10-preview.mp4",
+      "poster": "media/w10.jpg"
+    },
+    {
+      "id": "w14",
+      "title": {
+        "en": "Dental Implant Course",
+        "ar": "دورة زراعة الأسنان"
+      },
+      "desc": {
+        "en": "Course promo with UI mockups, notification pop-ups and bold kinetic type.",
+        "ar": "إعلان لدورة تدريبية مع واجهات، وإشعارات منبثقة، ونصوص متحركة."
+      },
+      "client": "",
+      "wide": false,
+      "video": "media/w14.mp4",
+      "preview": "media/w14-preview.mp4",
+      "poster": "media/w14.jpg"
+    },
+    {
+      "id": "w11",
+      "title": {
+        "en": "Drone — Daraa Residential",
+        "ar": "تصوير جوي — مشروع سكني في درعا"
+      },
+      "desc": {
+        "en": "Drone footage with plot highlighting, map tracking and on-location presenter.",
+        "ar": "تصوير بالدرون مع تحديد المقاسم، وتتبّع خرائط، ومقدّم في الموقع."
+      },
+      "client": "",
+      "wide": false,
+      "video": "media/w11.mp4",
+      "preview": "media/w11-preview.mp4",
+      "poster": "media/w11.jpg"
+    }
+  ],
+  "theme": {
+    "fontHeading": "Alexandria",
+    "fontBody": "Alexandria",
+    "headingWeight": 700,
+    "accent": "#ff7a1a",
+    "bg": "#0b0b0c",
+    "surface": "#16161a",
+    "text": "#f4f1ea",
+    "muted": "#9a978f",
+    "baseSize": 100,
+    "headingScale": 100,
+    "mobileScale": 100,
+    "cardTitleScale": 100,
+    "radius": 18,
+    "buttonRadius": 999,
+    "spacing": 100,
+    "reelsPerRow": 4,
+    "reelsPerRowMobile": 1.7,
+    "playIcon": "top-end",
+    "showClient": true,
+    "grain": true,
+    "timeline": true
+  },
+  "sections": [
+    {
+      "id": "hero",
+      "on": true
+    },
+    {
+      "id": "stats",
+      "on": true
+    },
+    {
+      "id": "work",
+      "on": true
+    },
+    {
+      "id": "services",
+      "on": true
+    },
+    {
+      "id": "about",
+      "on": true
+    },
+    {
+      "id": "clients",
+      "on": true
+    },
+    {
+      "id": "testimonials",
+      "on": true
+    },
+    {
+      "id": "contact",
+      "on": true
+    }
+  ],
+  "labels": {
+    "en": {
+      "nav.work": "Work",
+      "nav.services": "Services",
+      "nav.about": "About",
+      "nav.contact": "Contact",
+      "nav.cta": "Let's talk",
+      "hero.view": "View my work",
+      "hero.start": "Start a project",
+      "hero.available": "Available for new projects",
+      "work.eyebrow": "Portfolio",
+      "work.title": "Selected work",
+      "work.sub": "Hover to preview — click any project to watch it in full with sound. Use the arrows to browse.",
+      "services.eyebrow": "What I do",
+      "services.title": "Services",
+      "about.eyebrow": "About me",
+      "about.tools": "Tools I use",
+      "clients.eyebrow": "Trusted by brands & creators",
+      "testi.eyebrow": "Testimonials",
+      "testi.title": "What clients say",
+      "contact.eyebrow": "Start a project",
+      "contact.title": "Let's make something <em>worth watching.</em>",
+      "contact.sub": "Send a short brief and I'll get back to you on WhatsApp — usually within 24 hours.",
+      "c.whatsapp": "WhatsApp",
+      "c.instagram": "Instagram",
+      "c.email": "Email",
+      "c.location": "Based in",
+      "form.title": "Quick project brief",
+      "form.name": "Your name",
+      "form.type": "Project type",
+      "form.msg": "Tell me about your project",
+      "form.send": "Send via WhatsApp",
+      "form.note": "Opens WhatsApp with your brief ready to send.",
+      "form.hello": "Hi Manar! I'd like to work with you.",
+      "form.lname": "Name",
+      "form.ltype": "Project",
+      "form.other": "Other",
+      "footer.top": "Back to top ↑",
+      "badge.rec": "Now editing",
+      "badge.years": "3+ years · 5 countries",
+      "lb.client": "Client"
+    },
+    "ar": {
+      "nav.work": "الأعمال",
+      "nav.services": "الخدمات",
+      "nav.about": "نبذة عني",
+      "nav.contact": "تواصل",
+      "nav.cta": "تواصل معي",
+      "hero.view": "استعرض أعمالي",
+      "hero.start": "ابدأ مشروعك",
+      "hero.available": "متاح لمشاريع جديدة",
+      "work.eyebrow": "معرض الأعمال",
+      "work.title": "أعمال مختارة",
+      "work.sub": "مرّر المؤشر فوق أي فيديو لمعاينته، واضغط عليه لمشاهدته كاملاً مع الصوت. استخدم الأسهم للتنقّل.",
+      "services.eyebrow": "ماذا أقدّم",
+      "services.title": "الخدمات",
+      "about.eyebrow": "نبذة عني",
+      "about.tools": "البرامج التي أعمل عليها",
+      "clients.eyebrow": "عملت مع علامات تجارية وصنّاع محتوى",
+      "testi.eyebrow": "آراء العملاء",
+      "testi.title": "ماذا قال العملاء",
+      "contact.eyebrow": "ابدأ مشروعك",
+      "contact.title": "لنصنع معاً محتوى <em>يستحق المشاهدة.</em>",
+      "contact.sub": "أرسل لي فكرة مختصرة عن مشروعك، وسأردّ عليك عبر واتساب خلال 24 ساعة عادةً.",
+      "c.whatsapp": "واتساب",
+      "c.instagram": "إنستغرام",
+      "c.email": "البريد الإلكتروني",
+      "c.location": "الموقع",
+      "form.title": "تفاصيل المشروع",
+      "form.name": "الاسم",
+      "form.type": "نوع المشروع",
+      "form.msg": "حدّثني عن مشروعك",
+      "form.send": "إرسال عبر واتساب",
+      "form.note": "سيفتح واتساب والرسالة جاهزة للإرسال.",
+      "form.hello": "مرحباً منار، أودّ العمل معك على مشروع.",
+      "form.lname": "الاسم",
+      "form.ltype": "نوع المشروع",
+      "form.other": "أخرى",
+      "footer.top": "للأعلى ↑",
+      "badge.rec": "قيد المونتاج",
+      "badge.years": "+3 سنوات · 5 دول",
+      "lb.client": "العميل"
+    }
+  }
+}
