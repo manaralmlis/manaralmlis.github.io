@@ -2,6 +2,8 @@
 (function () {
   "use strict";
   var S = null;
+  var EDIT = /[?&]edit\b/.test(location.search);
+  var resolve = function (p) { return p; };   // editor swaps unsaved uploads for local previews
 
   /* ---------- UI labels (both languages) ---------- */
   var UI = {
@@ -76,9 +78,9 @@
   function workById(id) { return S.works.filter(function (w) { return w.id === id; })[0]; }
   function src(w, kind) {
     if (!w) return "";
-    if (kind === "preview") return w.preview || w.video;
-    if (kind === "poster") return w.poster || "";
-    return w.video;
+    if (kind === "preview") return resolve(w.preview || w.video);
+    if (kind === "poster") return resolve(w.poster || "");
+    return resolve(w.video);
   }
   function pad2(n) { return (n < 10 ? "0" : "") + n; }
   var canHover = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
@@ -178,9 +180,9 @@
   }
 
   function renderStats() {
-    $("#stats").innerHTML = (S.stats || []).map(function (s) {
+    $("#stats").innerHTML = (S.stats || []).map(function (s, i) {
       var v = esc(s.value).replace(/\+/g, "<em>+</em>");
-      return '<div class="stat reveal"><b>' + v + "</b><span>" + esc(t(s.label)) + "</span></div>";
+      return '<div class="stat reveal"><b data-raw="stats.' + i + '.value">' + v + '</b><span data-edit="stats.' + i + '.label">' + esc(t(s.label)) + "</span></div>";
     }).join("");
   }
 
@@ -198,7 +200,7 @@
     var box = $("#heroVisual");
     var works = (S.hero.showcase || []).map(workById).filter(Boolean).slice(0, 3);
     if (!works.length) works = S.works.filter(function (w) { return !w.wide; }).slice(0, 3);
-    function videoTag(w) { return '<video src="' + esc(src(w, "preview")) + '" poster="' + esc(src(w, "poster")) + '" muted loop playsinline preload="metadata"></video>'; }
+    function videoTag(w) { return '<video src="' + esc(src(w, "preview")) + '" poster="' + esc(src(w, "poster")) + '" muted loop playsinline preload="none"></video>'; }
     function phones() {
       box.innerHTML = '<div class="phones">' + works.map(function (w) {
         return '<div class="phone" data-id="' + esc(w.id) + '">' + videoTag(w) + '<span class="play">' + PLAY_SVG + "</span></div>";
@@ -206,11 +208,12 @@
       bindHeroHover();
     }
     if (!S.photoHero) return phones();
+    var heroSrc = resolve(S.photoHero);
     var img = new Image();
     img.onload = function () {
       var a = works[0], b2 = works[1] || works[0];
       box.innerHTML =
-        '<div class="portrait"><img src="' + esc(S.photoHero) + '" alt=""><span class="portrait-name">' + esc(S.brand) + "</span></div>" +
+        '<div class="portrait" data-photo="photoHero"><img src="' + esc(heroSrc) + '" alt=""><span class="portrait-name">' + esc(S.brand) + "</span></div>" +
         (a ? '<div class="float-reel r1" data-id="' + esc(a.id) + '">' + videoTag(a) + "</div>" : "") +
         (b2 ? '<div class="float-reel r2" data-id="' + esc(b2.id) + '">' + videoTag(b2) + "</div>" : "") +
         '<span class="badge b1"><span class="rec-dot"></span><span data-i18n="badge.rec">' + ui("badge.rec") + "</span></span>" +
@@ -218,16 +221,16 @@
       bindHeroHover();
     };
     img.onerror = phones;
-    img.src = S.photoHero;
+    img.src = heroSrc;
   }
 
   function cardHTML(w, i) {
     return '<button class="card' + (w.wide ? " wide" : "") + ' reveal in" data-i="' + i + '" aria-label="' + esc(t(w.title)) + '">' +
       (src(w, "poster") ? '<img src="' + esc(src(w, "poster")) + '" alt="" loading="lazy" decoding="async">' : "") +
       '<span class="corner tl"></span><span class="corner br"></span>' +
-      (w.client ? '<span class="client-chip">' + esc(w.client) + "</span>" : "") +
+      (w.client ? '<span class="client-chip" data-raw="works.' + i + '.client">' + esc(w.client) + "</span>" : "") +
       '<span class="play">' + PLAY_SVG + "</span>" +
-      '<span class="card-info"><h3>' + esc(t(w.title)) + "</h3></span>" +
+      '<span class="card-info"><h3 data-edit="works.' + i + '.title">' + esc(t(w.title)) + "</h3></span>" +
       "</button>";
   }
 
@@ -266,7 +269,7 @@
 
   function renderServices() {
     $("#servicesGrid").innerHTML = (S.services || []).map(function (s, i) {
-      return '<div class="service reveal"><span class="num">' + pad2(i + 1) + '</span><div class="ico">' + (ICONS[s.icon] || ICONS.cut) + "</div><h3>" + esc(t(s.title)) + "</h3><p>" + esc(t(s.text)) + "</p></div>";
+      return '<div class="service reveal"><span class="num">' + pad2(i + 1) + '</span><div class="ico">' + (ICONS[s.icon] || ICONS.cut) + "</div><h3 data-edit=\"services." + i + ".title\">" + esc(t(s.title)) + "</h3><p data-edit=\"services." + i + ".text\">" + esc(t(s.text)) + "</p></div>";
     }).join("");
   }
 
@@ -282,21 +285,21 @@
         box.insertBefore(img, box.firstChild);
         box.hidden = false; grid.classList.remove("no-photo");
       };
-      img.src = S.photo;
+      img.src = resolve(S.photo);
     }
-    $("#tools").innerHTML = (S.tools || []).map(function (x) {
-      return '<span class="tool"><b style="color:' + esc(x.color) + '">' + esc(x.short) + "</b>" + esc(x.name) + "</span>";
+    $("#tools").innerHTML = (S.tools || []).map(function (x, i) {
+      return '<span class="tool"><b style="color:' + esc(x.color) + '">' + esc(x.short) + '</b><span data-raw="tools.' + i + '.name">' + esc(x.name) + "</span></span>";
     }).join("");
   }
 
   function renderClients() {
-    $("#clientList").innerHTML = (S.clients || []).map(function (c) { return '<span class="client-name">' + esc(c) + "</span>"; }).join("");
-    $("#countries").innerHTML = (S.countries || []).map(function (c) { return '<span class="country">' + esc(c.flag || "") + " " + esc(t(c.name)) + "</span>"; }).join("");
+    $("#clientList").innerHTML = (S.clients || []).map(function (c, i) { return '<span class="client-name" data-raw="clients.' + i + '">' + esc(c) + "</span>"; }).join("");
+    $("#countries").innerHTML = (S.countries || []).map(function (c, i) { return '<span class="country">' + esc(c.flag || "") + ' <span data-edit="countries.' + i + '.name">' + esc(t(c.name)) + "</span></span>"; }).join("");
     var sec = $("#testimonials");
     var list = S.testimonials || [];
     sec.classList.toggle("is-empty", !list.length);
-    $("#testiGrid").innerHTML = list.map(function (q) {
-      return '<div class="quote reveal"><p>“' + esc(t(q.text)) + "”</p><b>" + esc(t(q.name)) + "</b><small>" + esc(t(q.role)) + "</small></div>";
+    $("#testiGrid").innerHTML = list.map(function (q, i) {
+      return '<div class="quote reveal"><p data-edit="testimonials.' + i + '.text">' + esc(t(q.text)) + '</p><b data-raw="testimonials.' + i + '.name">' + esc(t(q.name)) + '</b><small data-edit="testimonials.' + i + '.role">' + esc(t(q.role)) + "</small></div>";
     }).join("");
   }
 
@@ -321,7 +324,18 @@
     renderHero();
     $("#year").textContent = new Date().getFullYear();
     observeReveal();
+    document.dispatchEvent(new CustomEvent("portfolio:render"));
   }
+  window.Portfolio = {
+    edit: EDIT,
+    get data() { return S; },
+    set: function (d) { S = d; renderAll(); },
+    render: function () { renderAll(); },
+    get lang() { return lang; },
+    setLang: function (l) { lang = l; renderAll(); },
+    setResolver: function (fn) { resolve = fn || function (p) { return p; }; },
+    rich: rich, t: t, open: function (i) { openLB(i); }, closeLightbox: function () { closeLB(); }
+  };
 
   /* ---------- previews: play only while hovered ---------- */
   function ensureVideo(card) {
@@ -366,8 +380,8 @@
     var w = S.works[i];
     lbStage.className = "lb-stage " + (w.wide ? "h" : "v");
     lbStage.innerHTML = '<video src="' + esc(src(w)) + '" poster="' + esc(src(w, "poster")) + '" controls playsinline autoplay></video>';
-    $("#lbTitle").textContent = t(w.title);
-    $("#lbDesc").textContent = t(w.desc);
+    $("#lbTitle").textContent = t(w.title); $("#lbTitle").setAttribute("data-edit", "works." + i + ".title");
+    $("#lbDesc").textContent = t(w.desc); $("#lbDesc").setAttribute("data-edit", "works." + i + ".desc");
     $("#lbClient").textContent = w.client ? ui("lb.client") + " · " + w.client : "";
     if (!lb.classList.contains("open")) {
       lastFocus = document.activeElement;
@@ -401,6 +415,7 @@
 
   /* ---------- events ---------- */
   document.addEventListener("click", function (e) {
+    if (EDIT && (e.target.closest("[contenteditable=true]") || e.target.closest(".ed-ui"))) return;
     var card = e.target.closest(".card");
     if (card) { openLB(+card.getAttribute("data-i")); return; }
     var hero = e.target.closest("#heroVisual [data-id]");
@@ -416,6 +431,7 @@
   $("#lbNext").addEventListener("click", function () { step(lang === "ar" ? -1 : 1); });
   document.addEventListener("keydown", function (e) {
     if (!lb.classList.contains("open")) return;
+    if (e.target && e.target.isContentEditable) return;
     if (e.key === "Escape") closeLB();
     if (e.key === "ArrowRight") step(lang === "ar" ? -1 : 1);
     if (e.key === "ArrowLeft") step(lang === "ar" ? 1 : -1);
@@ -475,7 +491,7 @@
       if (e.data.scrollTo) { var el = document.getElementById(e.data.scrollTo); if (el) el.scrollIntoView({ behavior: "smooth" }); }
     }
   });
-  fetch("content.json?v=" + Date.now(), { cache: "no-store" })
+  fetch("content.json", { cache: "no-cache" })
     .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
     .then(function (data) { if (!S) { S = data; renderAll(); } if (inPanel) window.parent.postMessage({ type: "portfolio-ready" }, location.origin); })
     .catch(function (err) { console.error("Could not load content.json", err); });
