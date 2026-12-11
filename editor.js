@@ -5,12 +5,12 @@
   if (!P) return;
 
   /* ======================= config & state ======================= */
-  var DEFAULT_REPO = { owner: "manaralmlis5-blip", repo: "portfolio", branch: "main" };
+  var DEFAULT_REPO = { owner: "manaralmlis", repo: "manaralmlis.github.io", branch: "main" };
   var LS = {
     get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
     set: function (k, v) { try { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) {} }
   };
-  var cfg = { token: LS.get("pf.token") || "", owner: LS.get("pf.owner") || DEFAULT_REPO.owner, repo: LS.get("pf.repo") || DEFAULT_REPO.repo, branch: DEFAULT_REPO.branch };
+  var cfg = { token: LS.get("pf.token") || "", owner: DEFAULT_REPO.owner, repo: DEFAULT_REPO.repo, branch: DEFAULT_REPO.branch };
 
   var data = null, baseJSON = "", pending = {}, toDelete = {};
 
@@ -575,11 +575,11 @@
   var loginMsg = h("p", { class: "ed-msg" });
   var logoutBtn = h("button", { type: "button", class: "ed-btn", text: "فصل الحساب عن هالجهاز", onclick: function () { cfg.token = ""; LS.set("pf.token", null); refreshBar(); hide(loginModal); toast("انفصل الحساب"); } });
   var loginModal = modal("ربط حسابك بـ GitHub", [
-    h("p", { text: "مرة وحدة بس على كل جهاز. هالمفتاح بيسمح للوحة تنشر التعديلات على موقعك، وبيضل محفوظ على جهازك بس." }),
+    h("p", { text: "مرة وحدة بس على كل جهاز. هالمفتاح بيسمح لوضع التعديل ينشر التعديلات على موقعك، وبيضل محفوظ على جهازك بس." }),
     h("ol", { html:
       '<li>افتح <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">صفحة إنشاء مفتاح جديد</a> (لازم تكون مسجّل دخول بحساب GitHub تبعك).</li>' +
       '<li><b>Token name</b>: اكتب أي اسم، مثلاً <code>portfolio</code>. و<b>Expiration</b>: اختار <code>No expiration</code> أو مدة طويلة.</li>' +
-      '<li><b>Repository access</b>: اختار <code>Only select repositories</code> وبعدين اختار <code>portfolio</code>.</li>' +
+      '<li><b>Repository access</b>: اختار <code>Only select repositories</code> وبعدين اختار <code>manaralmlis.github.io</code>.</li>' +
       '<li><b>Permissions</b> ← <b>Repository permissions</b> ← <b>Contents</b>: غيّرها لـ <code>Read and write</code>.</li>' +
       '<li>انزل لتحت واكبس <b>Generate token</b>، انسخ المفتاح والصقه هون:</li>' }),
     tokenInput, loginMsg,
@@ -593,7 +593,7 @@
     try {
       var r = await fetch("https://api.github.com/repos/" + cfg.owner + "/" + cfg.repo, { headers: ghHeaders(tok) });
       if (r.status === 401) throw new Error("المفتاح غلط أو منتهي.");
-      if (r.status === 404) throw new Error("المفتاح ما إلو صلاحية على مستودع portfolio. تأكد من خطوة Repository access.");
+      if (r.status === 404) throw new Error("المفتاح ما إلو صلاحية على مستودع manaralmlis.github.io. تأكد من خطوة Repository access.");
       var j = await r.json();
       if (!j.permissions || !j.permissions.push) throw new Error("المفتاح ما فيه صلاحية كتابة. خلّي Contents = Read and write.");
       cfg.token = tok; LS.set("pf.token", tok);

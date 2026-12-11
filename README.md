@@ -1,10 +1,10 @@
 # موقع MANAR ALMLIS
 
 ## رابط الموقع للعملاء
-https://manaralmlis5-blip.github.io/portfolio/
+https://manaralmlis.github.io/
 
 ## رابط التعديل (إلك بس)
-https://manaralmlis5-blip.github.io/portfolio/?edit
+https://manaralmlis.github.io/?edit
 
 نفس الموقع تماماً، بس فيه شريط تعديل:
 - اكبس على أي كلام بالصفحة وعدّله مباشرة.
