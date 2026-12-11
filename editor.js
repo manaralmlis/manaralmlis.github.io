@@ -711,10 +711,11 @@
     } catch (err) { loginMsg.className = "ed-msg err"; loginMsg.textContent = err.message || "صار خطأ بالاتصال."; }
   }
 
+  var pubTimeline = h("ol", { class: "ed-timeline", hidden: true });
   var pubTitle = h("h2"), pubText = h("p"), pubBarIn = h("span"), pubOpen = h("a", { class: "ed-btn acc", href: "./", target: "_blank", text: "افتح الموقع" });
   var pubClose = h("button", { type: "button", class: "ed-btn", text: "تمام", onclick: function () { hide(pubModal); } });
   var pubActions = h("div", { class: "ed-actions", hidden: true }, [pubOpen, pubClose]);
-  var pubModal = h("div", { class: "ed-modal ed-ui", hidden: true }, [h("div", { class: "ed-mcard" }, [pubTitle, pubText, h("div", { class: "ed-progress" }, [pubBarIn]), pubActions])]);
+  var pubModal = h("div", { class: "ed-modal ed-ui", hidden: true }, [h("div", { class: "ed-mcard" }, [pubTitle, pubText, h("div", { class: "ed-progress" }, [pubBarIn]), pubTimeline, pubActions])]);
 
   /* ======================= GitHub publish ======================= */
   function ghHeaders(tok) { return { Authorization: "Bearer " + (tok || cfg.token), Accept: "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28" }; }
@@ -774,32 +775,64 @@
   }
   /* publish through the local editor app (this computer is already logged in to GitHub: no key) */
   var LOCAL = false;
+  function fmtTime(ms) { var s = Math.max(0, Math.round(ms / 1000)); return s < 60 ? s + " ث" : Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0") + " د"; }
+  function drawTimeline(j) {
+    pubTimeline.hidden = false; pubTimeline.innerHTML = "";
+    var now = Date.now();
+    (j.stages || []).forEach(function (s) {
+      var icon = s.state === "done" ? "✓" : s.state === "skip" ? "–" : s.state === "err" ? "✕" : s.state === "run" ? "" : "";
+      var t = s.startedAt ? fmtTime((s.endedAt || now) - s.startedAt) : "";
+      pubTimeline.appendChild(h("li", { class: "st-" + s.state }, [h("span", { class: "dot", text: icon }),
+        h("div", {}, [h("b", { text: s.label }), s.detail ? h("small", { text: s.detail }) : null]), h("time", { text: t })]));
+    });
+    var doneCount = (j.stages || []).filter(function (s) { return s.state === "done" || s.state === "skip"; }).length;
+    pubBarIn.style.width = Math.max(6, Math.round(doneCount / (j.stages || [1]).length * 100)) + "%";
+  }
+  async function watchJob() {
+    for (;;) {
+      var j = await (await fetch("/api/job", { cache: "no-store" })).json();
+      drawTimeline(j);
+      pubText.textContent = j.done ? "" : "فيك تكمّل شغلك؛ بس خلي برنامج التعديل مفتوح لحتى يخلص. مضى " + fmtTime(Date.now() - j.startedAt);
+      if (j.done) return j;
+      await new Promise(function (r) { setTimeout(r, 1500); });
+    }
+  }
   async function publishLocal() {
     var refs = referencedPaths();
     var uploads = Object.keys(pending).filter(function (p) { return refs[p]; });
     var deletes = Object.keys(toDelete).filter(function (p) { return !refs[p]; });
-    pubTitle.textContent = "عم ينشر…"; pubText.textContent = "لا تسكّر الصفحة."; pubActions.hidden = true; pubBarIn.style.width = "10%"; show(pubModal);
+    pubTitle.textContent = "عم ينشر…"; pubText.textContent = "عم يجهّز الملفات…"; pubTimeline.hidden = true; pubActions.hidden = true; pubBarIn.style.width = "4%"; show(pubModal);
     try {
       var files = [];
       for (var i = 0; i < uploads.length; i++) {
         pubText.textContent = "عم يجهّز " + (i + 1) + " من " + uploads.length + "…";
         files.push({ path: uploads[i], base64: await blobToBase64(pending[uploads[i]].blob) });
-        pubBarIn.style.width = Math.round(10 + 40 * (i + 1) / uploads.length) + "%";
       }
-      pubText.textContent = "عم يرفع على الموقع…"; pubBarIn.style.width = "60%";
       var r = await fetch("/api/publish", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ content: JSON.stringify(data, null, 2) + "\n", files: files, deletes: deletes }) });
       var j = await r.json();
       if (!r.ok || !j.ok) throw new Error(j.error || ("خطأ " + r.status));
+      // the files are on this computer now: the rest (compress, upload, GitHub build) is tracked on the timeline
+      pendingKeep(); toDelete = {}; baseJSON = JSON.stringify(data); refreshBar(); decorate();
+      pubActions.hidden = false; pubOpen.hidden = true;
+      var res = await watchJob();
+      if (res.error) throw new Error(res.error);
+      try { var fresh = await (await fetch("content.json?x=" + Date.now(), { cache: "no-store" })).json(); data = fresh; baseJSON = JSON.stringify(data); P.set(data); } catch (e2) {}
       pubBarIn.style.width = "100%";
-      pendingKeep(); toDelete = {}; baseJSON = JSON.stringify(data);
-      pubTitle.textContent = "انتشر التحديث ✓";
-      pubText.textContent = "الموقع بيتحدّث للكل خلال دقيقة أو دقيقتين، واللي فاتحينه بيتحدّث عندهم لحاله.";
-      pubOpen.href = "https://manaralmlis.github.io/"; pubOpen.hidden = false; pubActions.hidden = false; refreshBar(); decorate();
+      pubTitle.textContent = "انتشر التحديث ✓ والموقع محدّث";
+      pubOpen.href = "https://manaralmlis.github.io/"; pubOpen.hidden = false; pubActions.hidden = false;
     } catch (err) {
       pubTitle.textContent = "ما زبط النشر";
       pubText.textContent = (err.message || String(err)) + " — تأكد إنك متصل بالإنترنت وجرّب مرة تانية.";
       pubOpen.hidden = true; pubActions.hidden = false;
     }
+  }
+  // if a publish is still running (page reopened), show its timeline
+  function resumeJob() {
+    fetch("/api/job", { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (j) {
+      if (!j.stages || j.done) return;
+      pubTitle.textContent = "في نشر شغّال…"; pubActions.hidden = false; pubOpen.hidden = true; show(pubModal);
+      watchJob().then(function (res) { pubTitle.textContent = res.error ? "ما زبط النشر" : "انتشر التحديث ✓ والموقع محدّث"; if (!res.error) { pubOpen.href = "https://manaralmlis.github.io/"; pubOpen.hidden = false; } });
+    }).catch(function () {});
   }
   var remoteModal = modal("النشر بيصير من كمبيوترك", [
     h("p", { text: "لتنشر بدون أي مفتاح، افتح وضع التعديل من أيقونة \"تعديل الموقع\" بمجلد سيفي على الكمبيوتر. هي بتنشر بحسابك المسجّل على الكمبيوتر مباشرة." }),
@@ -830,7 +863,7 @@
   async function start() {
     var json = null;
     try { var pr = await fetch("/api/ping", { cache: "no-store" }); LOCAL = pr.ok && (await pr.json()).local === true; } catch (e) {}
-    if (LOCAL) { acctBtn.hidden = true; data = P.data; baseJSON = JSON.stringify(data); decorate(); toast("اكبس على أي كلام لتعدّله. لما تخلص اكبس نشر التحديث."); return; }
+    if (LOCAL) { acctBtn.hidden = true; data = P.data; baseJSON = JSON.stringify(data); decorate(); resumeJob(); toast("اكبس على أي كلام لتعدّله. لما تخلص اكبس نشر التحديث."); return; }
     if (cfg.token) {
       try {
         var r = await fetch("https://api.github.com/repos/" + cfg.owner + "/" + cfg.repo + "/contents/content.json?ref=" + cfg.branch + "&t=" + Date.now(), { headers: Object.assign(ghHeaders(), { Accept: "application/vnd.github.raw+json" }) });
